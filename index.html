@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Furrenzy — Coming Soon | Dating & Social for Furry Friends</title>
+<meta name="description" content="Furrenzy is the upcoming dating and social platform for fans of anthropomorphic characters and furry culture. Custom avatars, roleplay chat, and meaningful connections.">
+<meta property="og:title" content="Furrenzy — Coming Soon">
+<meta property="og:description" content="Find your furry friend. The dating & social platform for furry enthusiasts.">
+<meta property="og:image" content="assets/hero-bg.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FF7A2E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0A0A1A;
+  color: #F8FAFC;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0A0A1A; }
+::-webkit-scrollbar-thumb { background: #FF7A2E; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #E06620; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #FF7A2E, #FFD93D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-sub {
+  text-align: center;
+  color: #94A3B8;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #FF7A2E, #FF6B9D);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(255, 122, 46, 0.4);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 122, 46, 0.6);
+}
+.btn-secondary {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60A5FA;
+  border: 2px solid rgba(59, 130, 246, 0.4);
+}
+.btn-secondary:hover {
+  background: rgba(59, 130, 246, 0.25);
+  transform: translateY(-2px);
+  border-color: #3B82F6;
+}
+.btn-gold {
+  background: linear-gradient(135deg, #FFD93D, #FFB347);
+  color: #1A1A2E;
+  box-shadow: 0 4px 20px rgba(255, 217, 61, 0.3);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 217, 61, 0.5);
+}
+
+/* ===== HEADER ===== */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 24px;
+  transition: all 0.4s ease;
+}
+header.scrolled {
+  background: rgba(10, 10, 26, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 122, 46, 0.1);
+  padding: 10px 24px;
+}
+nav {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-size: 1.5rem; font-weight: 800;
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none; color: #fff;
+}
+.logo-icon { font-size: 1.8rem; }
+.logo span {
+  background: linear-gradient(135deg, #FF7A2E, #FFD93D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-links a {
+  color: #CBD5E1; text-decoration: none;
+  font-size: 0.9rem; font-weight: 500; transition: color 0.3s;
+}
+.nav-links a:hover { color: #FF7A2E; }
+.nav-cta {
+  padding: 8px 20px; border-radius: 50px;
+  background: linear-gradient(135deg, #FF7A2E, #FF6B9D);
+  color: #fff !important;
+  font-weight: 600; font-size: 0.85rem;
+  transition: all 0.3s;
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(255, 122, 46, 0.4);
+}
+.mobile-toggle {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.mobile-toggle span {
+  display: block; width: 24px; height: 2.5px;
+  background: #fff; border-radius: 2px; transition: all 0.3s;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 120px 24px 80px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255, 122, 46, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 107, 157, 0.05) 0%, transparent 60%);
+  z-index: 0;
+}
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.paw-prints {
+  position: absolute; inset: 0;
+  overflow: hidden; pointer-events: none; z-index: 0;
+}
+.paw {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.06;
+  animation: floatPaw 20s infinite linear;
+}
+@keyframes floatPaw {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.06; }
+  90% { opacity: 0.04; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 50px;
+  background: rgba(255, 122, 46, 0.15);
+  border: 1px solid rgba(255, 122, 46, 0.3);
+  font-size: 0.8rem; color: #FF7A2E; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s ease;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: #22C55E; border-radius: 50%;
+  display: inline-block; animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  font-weight: 900; line-height: 1.05;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.8s ease 0.1s both;
+}
+.hero h1 .gradient-text {
+  background: linear-gradient(135deg, #FF7A2E, #FFD93D, #FF6B9D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero h1 .block { display: block; }
+.hero p {
+  font-size: 1.15rem; color: #94A3B8;
+  margin-bottom: 32px; max-width: 480px; line-height: 1.8;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+.hero-ctas {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+.hero-image {
+  display: flex; justify-content: center; align-items: flex-end;
+  position: relative;
+  animation: fadeInRight 1s ease 0.3s both;
+}
+.hero-image img {
+  max-width: 100%; height: auto; max-height: 75vh;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 80px rgba(255, 122, 46, 0.25));
+  border-radius: 20px;
+}
+.hero-image::after {
+  content: '';
+  position: absolute; bottom: 0;
+  left: 10%; right: 10%; height: 60px;
+  background: radial-gradient(ellipse, rgba(255, 122, 46, 0.2) 0%, transparent 70%);
+  filter: blur(20px);
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown-section { padding: 20px 0; text-align: center; }
+.countdown {
+  display: flex; justify-content: center; gap: 24px; margin-top: 24px;
+}
+.countdown-item {
+  display: flex; flex-direction: column; align-items: center; min-width: 80px;
+}
+.countdown-num {
+  font-size: clamp(2.5rem, 6vw, 3.8rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #FF7A2E, #FFD93D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+  font-size: 0.8rem; color: #64748B;
+  text-transform: uppercase; letter-spacing: 2px; margin-top: 4px;
+}
+.countdown-sep {
+  font-size: 2.5rem; font-weight: 300; color: #334155;
+  align-self: flex-start; padding-top: 4px;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  padding: 100px 0;
+  background: linear-gradient(180deg, #0A0A1A 0%, #0F0A2E 50%, #0A0A1A 100%);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.about-image {
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  border: 2px solid rgba(255, 122, 46, 0.15);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.about-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 30px 80px rgba(255, 122, 46, 0.2);
+}
+.about-image img { width: 100%; height: auto; display: block; }
+.about-text h3 {
+  font-size: 1.5rem; font-weight: 700;
+  margin-bottom: 16px; color: #FFD93D;
+}
+.about-text p {
+  color: #CBD5E1; line-height: 1.8;
+  margin-bottom: 16px; font-size: 1.05rem;
+}
+.about-text ul { list-style: none; padding: 0; }
+.about-text ul li {
+  padding: 8px 0; color: #94A3B8;
+  display: flex; align-items: center; gap: 10px;
+}
+.about-text ul li::before {
+  content: '🐾'; font-size: 1rem;
+}
+
+/* ===== FEATURES ===== */
+.features { padding: 100px 0; background: #0A0A1A; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.feature-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FF7A2E, #FFD93D, transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.feature-card:hover::before { opacity: 1; }
+.feature-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 122, 46, 0.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  background: linear-gradient(145deg, rgba(255,122,46,0.05), rgba(59,130,246,0.03));
+}
+.feature-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+.feature-card h4 {
+  font-size: 1.2rem; font-weight: 700;
+  margin-bottom: 8px; color: #F1F5F9;
+}
+.feature-card p { color: #94A3B8; font-size: 0.9rem; line-height: 1.6; }
+
+/* ===== SIGNUP ===== */
+.signup {
+  padding: 100px 0;
+  background: radial-gradient(ellipse at center, rgba(255, 122, 46, 0.06) 0%, transparent 60%), #0F0A2E;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.signup::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255, 122, 46, 0.03) 0%, transparent 50%);
+  animation: rotateBg 30s linear infinite;
+  pointer-events: none;
+}
+@keyframes rotateBg {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.signup .container { position: relative; z-index: 1; }
+.signup h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 12px; }
+.signup p { color: #94A3B8; margin-bottom: 32px; font-size: 1.05rem; }
+.signup-form {
+  display: flex; gap: 12px;
+  max-width: 500px; margin: 0 auto;
+  flex-wrap: wrap; justify-content: center;
+}
+.signup-form input {
+  flex: 1; min-width: 220px;
+  padding: 16px 20px; border-radius: 50px;
+  border: 2px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: #fff; font-size: 1rem;
+  transition: all 0.3s; outline: none;
+}
+.signup-form input:focus {
+  border-color: #FF7A2E;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 4px rgba(255, 122, 46, 0.1);
+}
+.signup-form input::placeholder { color: #64748B; }
+.success-msg {
+  display: none; color: #22C55E; font-weight: 600;
+  margin-top: 16px; animation: fadeInUp 0.5s ease;
+}
+.success-msg.show { display: block; }
+
+/* ===== KICKSTARTER ===== */
+.kickstarter { padding: 80px 0; background: #0A0A1A; text-align: center; }
+.kickstarter-card {
+  max-width: 600px; margin: 0 auto;
+  padding: 48px 32px;
+  background: linear-gradient(145deg, rgba(255, 217, 61, 0.05), rgba(255, 122, 46, 0.05));
+  border: 1px solid rgba(255, 217, 61, 0.15);
+  border-radius: 24px;
+}
+.kickstarter-card .icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+.kickstarter-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; color: #FFD93D; }
+.kickstarter-card p { color: #94A3B8; margin-bottom: 24px; line-height: 1.7; }
+
+/* ===== SOCIAL ===== */
+.social { padding: 80px 0; background: linear-gradient(180deg, #0A0A1A, #0F0A2E); text-align: center; }
+.social-links {
+  display: flex; justify-content: center;
+  gap: 20px; flex-wrap: wrap; margin-top: 32px;
+}
+.social-link {
+  display: flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-decoration: none; font-size: 1.6rem;
+  color: #CBD5E1;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.social-link:hover {
+  background: rgba(255, 122, 46, 0.15);
+  border-color: #FF7A2E;
+  color: #FF7A2E;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(255, 122, 46, 0.2);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 40px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+}
+footer p { color: #475569; font-size: 0.85rem; }
+footer a { color: #64748B; text-decoration: none; transition: color 0.3s; }
+footer a:hover { color: #FF7A2E; }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero .container {
+    grid-template-columns: 1fr;
+    gap: 40px; text-align: center;
+  }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+  .hero-image img { max-height: 50vh; }
+  .hero-image { order: -1; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-text { text-align: center; }
+  .about-text ul li { justify-content: center; }
+  .countdown { gap: 12px; }
+  .countdown-item { min-width: 60px; }
+  .countdown-num { font-size: 2rem; }
+  .countdown-sep { display: none; }
+  .nav-links { display: none; }
+  .mobile-toggle { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(10, 10, 26, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 24px; gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav>
+    <a href="#" class="logo">
+      <span class="logo-icon">🐾</span>
+      <span>Furrenzy</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#signup">Stay Updated</a>
+      <a href="#social">Community</a>
+      <a href="#" class="nav-cta" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Join Waitlist</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="paw-prints" id="pawPrints"></div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="dot"></span> Coming Soon — Launching Late 2026</div>
+      <h1>
+        <span class="block">Find Your</span>
+        <span class="gradient-text block">Furry Friend</span>
+      </h1>
+      <p>The dating and social platform for fans of anthropomorphic characters and furry culture. Create avatars, connect, chat, and build real friendships.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">
+          ✉ Get Early Access
+        </button>
+        <a href="#about" class="btn btn-secondary">
+          Learn More →
+        </a>
+      </div>
+      <div class="countdown-section">
+        <div class="countdown" id="countdown">
+          <div class="countdown-item">
+            <span class="countdown-num" id="days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <span class="countdown-num" id="hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <span class="countdown-num" id="minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <span class="countdown-num" id="seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="assets/furry-girl.webp" alt="Furrenzy mascot — cheerful fox character" loading="eager">
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <h2 class="section-title reveal">Welcome to Furrenzy</h2>
+    <p class="section-sub reveal">A vibrant social space where anthropomorphic animal enthusiasts can connect, express themselves, and find meaningful relationships.</p>
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="assets/furry-friend.webp" alt="Furrenzy promotional artwork — two characters embracing" loading="lazy">
+      </div>
+      <div class="about-text reveal">
+        <h3>Your World, Your Avatar, Your Story</h3>
+        <p>Furrenzy is more than a dating app — it's a full social platform built for the furry community. From customizable avatars to immersive roleplay chats, every feature is designed to help you connect authentically.</p>
+        <ul>
+          <li>Create a unique anthropomorphic avatar that represents your true self</li>
+          <li>Connect with like-minded people in a safe, welcoming environment</li>
+          <li>Engage in roleplay chats with rich character customization</li>
+          <li>Build meaningful friendships and relationships that last</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <h2 class="section-title reveal">Everything You Need</h2>
+    <p class="section-sub reveal">Built from the ground up for the furry community. Every feature designed with you in mind.</p>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon">🎨</span>
+        <h4>Custom Avatars</h4>
+        <p>Design your perfect fursona with deep customization — species, colors, markings, outfits, and accessories.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">💬</span>
+        <h4>Roleplay Chat</h4>
+        <p>Immerse yourself in character-driven conversations with rich text, emotes, and expressive reactions.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">❤️</span>
+        <h4>Smart Matching</h4>
+        <p>Find your perfect match based on interests, species preferences, personality, and shared hobbies.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🌐</span>
+        <h4>Community Hub</h4>
+        <p>Join groups, attend virtual events, share artwork, and be part of a thriving, supportive community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="container">
+    <h2 class="reveal">🐾 Join the Pack</h2>
+    <p class="reveal">Be the first to know when Furrenzy launches. Get exclusive early access, Kickstarter updates, and community news.</p>
+    <form class="signup-form reveal" id="signupForm">
+      <input type="email" placeholder="Enter your email address" required id="emailInput">
+      <button type="submit" class="btn btn-primary">Subscribe ✉</button>
+    </form>
+    <div class="success-msg" id="successMsg">🎉 You're on the list! We'll keep you posted on launch day.</div>
+  </div>
+</section>
+
+<section class="kickstarter" id="kickstarter">
+  <div class="container reveal">
+    <div class="kickstarter-card">
+      <span class="icon">🚀</span>
+      <h3>Back Us on Kickstarter</h3>
+      <p>Furrenzy is coming to Kickstarter! Your support helps bring this vision to life — from development to community events. Join the waitlist to get notified the moment we launch.</p>
+      <button class="btn btn-gold" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">
+        ⭐ Notify Me on Kickstarter
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="social" id="social">
+  <div class="container reveal">
+    <h2 class="section-title">Follow the Journey</h2>
+    <p class="section-sub">Connect with us on social media for sneak peeks, art reveals, and launch announcements.</p>
+    <div class="social-links">
+      <a href="#" class="social-link" title="Discord" aria-label="Discord">🎮</a>
+      <a href="#" class="social-link" title="Twitter / X" aria-label="Twitter / X">🐦</a>
+      <a href="#" class="social-link" title="Instagram" aria-label="Instagram">📷</a>
+      <a href="#" class="social-link" title="TikTok" aria-label="TikTok">🎵</a>
+      <a href="#" class="social-link" title="BlueSky" aria-label="BlueSky">🦋</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <a href="#">Furrenzy</a>. All rights reserved. | Character art by Sean Wald (placeholder) | Crafted with 🐾 for the furry community</p>
+  </div>
+</footer>
+
+<script>
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+document.getElementById('mobileToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+function updateCountdown() {
+  const launchDate = new Date('2026-08-14T00:00:00Z');
+  const now = new Date();
+  const diff = launchDate - now;
+  if (diff <= 0) {
+    ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
+    return;
+  }
+  document.getElementById('days').textContent = String(Math.floor(diff / (1000*60*60*24))).padStart(2,'0');
+  document.getElementById('hours').textContent = String(Math.floor((diff % (1000*60*60*24)) / (1000*60*60))).padStart(2,'0');
+  document.getElementById('minutes').textContent = String(Math.floor((diff % (1000*60*60)) / (1000*60))).padStart(2,'0');
+  document.getElementById('seconds').textContent = String(Math.floor((diff % (1000*60)) / 1000)).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.getElementById('signupForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('emailInput').value;
+  if (!email) return;
+  document.getElementById('successMsg').classList.add('show');
+  document.getElementById('emailInput').value = '';
+});
+
+(function initPaws() {
+  const container = document.getElementById('pawPrints');
+  for (let i = 0; i < 20; i++) {
+    const paw = document.createElement('span');
+    paw.className = 'paw';
+    paw.textContent = '🐾';
+    paw.style.left = (Math.random() * 100) + '%';
+    paw.style.animationDuration = (15 + Math.random() * 25) + 's';
+    paw.style.animationDelay = (Math.random() * 20) + 's';
+    paw.style.fontSize = (14 + Math.random() * 18) + 'px';
+    container.appendChild(paw);
+  }
+})();
+</script>
+</body>
+</html>
